@@ -2,7 +2,7 @@
 /**
  * SuperBoxFontawesome
  *
- * Copyright 2016-2023 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2016-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package superboxfontawesome
  * @subpackage classfile
@@ -39,7 +39,7 @@ class SuperBoxFontawesome
      * The version
      * @var string $version
      */
-    public $version = '2.0.3';
+    public $version = '2.0.4';
 
     /**
      * The class options
@@ -56,7 +56,6 @@ class SuperBoxFontawesome
     public function __construct(modX &$modx, $options = [])
     {
         $this->modx =& $modx;
-        $this->namespace = $this->getOption('namespace', $options, $this->namespace);
 
         $corePath = $this->getOption('core_path', $options, $this->modx->getOption('core_path', null, MODX_CORE_PATH) . 'components/' . $this->namespace . '/');
         $assetsPath = $this->getOption('assets_path', $options, $this->modx->getOption('assets_path', null, MODX_ASSETS_PATH) . 'components/' . $this->namespace . '/');

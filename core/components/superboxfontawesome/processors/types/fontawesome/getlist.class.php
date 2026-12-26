@@ -32,7 +32,9 @@ class SuperboxselectFontawesomeGetListProcessor extends Processor
         $start = $this->getProperty('start', 0);
         $id = $this->getProperty('id');
 
-        $cacheKey = $this->superboxfontawesome->getOption('cacheKey', [], 'superboxfontawesome.fontawesome');
+        // The icon list depends on these settings, so each combination needs its own cache entry
+        $cacheKey = $this->superboxfontawesome->getOption('cacheKey', [], 'superboxfontawesome.fontawesome') .
+            '.' . md5(json_encode([$fontawesomeUrl, $fontawesomePrefix, $excludeClasses]));
         $cacheManager = $this->modx->getCacheManager();
         $faIcons = $cacheManager->get($cacheKey);
         if (!$faIcons) {
@@ -78,16 +80,26 @@ class SuperboxselectFontawesomeGetListProcessor extends Processor
             }
         }
 
-        // Filter the icons by a query
-        $query = $this->getProperty('query');
-        if (!empty($query)) {
-            $valuesqry = $this->getProperty('valuesqry');
-            if (!empty($valuesqry)) {
-                $this->setProperty('query', explode('|', $query));
-            } else {
-                $this->setProperty('query', [$query]);
-            }
-            $faIcons = array_filter($faIcons, [$this, 'filterIcon']);
+        $query = (string)$this->getProperty('query');
+
+        // Load the selected values. Return all of them without paging.
+        if ($this->getProperty('valuesqry')) {
+            $values = array_map('trim', explode('||', $query));
+            $selected = array_filter($faIcons, function ($icon) use ($values) {
+                return in_array($icon['id'], $values, true);
+            });
+
+            return $this->outputArray(array_values($selected));
+        }
+
+        // Filter the icons by a query, a typed prefix is ignored
+        if (stripos($query, $fontawesomePrefix) === 0) {
+            $query = (string)substr($query, strlen($fontawesomePrefix));
+        }
+        if ($query !== '') {
+            $faIcons = array_filter($faIcons, function ($icon) use ($query) {
+                return stripos($icon['title'], $query) !== false;
+            });
         }
 
         $faIcons = array_values($faIcons);
@@ -101,15 +113,6 @@ class SuperboxselectFontawesomeGetListProcessor extends Processor
     {
         $this->modx->log(xPDO::LOG_LEVEL_ERROR, $msg, '', 'SuperBoxfontawesome');
         return parent::failure($msg, $object);
-    }
-
-    protected function filterIcon($var)
-    {
-        $success = false;
-        foreach ($this->getProperty('query') as $query) {
-            $success |= strpos($var['id'], $query) !== false;
-        }
-        return $success;
     }
 }
 

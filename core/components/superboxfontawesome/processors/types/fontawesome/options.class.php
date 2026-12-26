@@ -27,16 +27,16 @@ class SuperboxselectFontawesomeOptionsProcessor extends OptionsProcessor
     {
         $renderOptions = [
             'params' => [
-                'fieldTpl' => ($defaults['fieldTpl']) ?: $this->fieldTpl
+                'fieldTpl' => !empty($defaults['fieldTpl']) ? $defaults['fieldTpl'] : $this->fieldTpl
             ],
             'baseParams' => []
         ];
         if ($this->getProperty('useRequest')) {
             $baseParams = [
                 'useRequest' => true,
-                'fontawesomeUrl' => ($defaults['fontawesomeUrl']) ?: null,
-                'fontawesomePrefix' => ($defaults['fontawesomePrefix']) ?: null,
-                'excludeClasses' => ($defaults['excludeClasses']) ?: null
+                'fontawesomeUrl' => !empty($defaults['fontawesomeUrl']) ? $defaults['fontawesomeUrl'] : null,
+                'fontawesomePrefix' => !empty($defaults['fontawesomePrefix']) ? $defaults['fontawesomePrefix'] : null,
+                'excludeClasses' => !empty($defaults['excludeClasses']) ? $defaults['excludeClasses'] : null
             ];
             foreach ($baseParams as $key => $value) {
                 if (is_null($value)) {

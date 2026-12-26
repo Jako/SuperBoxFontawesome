@@ -7,8 +7,8 @@
  */
 
 $_lang['setting_superboxfontawesome.excludeClasses'] = 'Exclude Classes';
-$_lang['setting_superboxfontawesome.excludeClasses_desc'] = 'Comma separated list of excluded FontAwesome icon css classes.';
-$_lang['setting_superboxfontawesome.fontawesomePrefix'] = 'Fontawesome Prefix';
-$_lang['setting_superboxfontawesome.fontawesomePrefix_desc'] = 'Prefix for a FontAwesome icon css class.';
-$_lang['setting_superboxfontawesome.fontawesomeUrl'] = 'Fontawesome URL';
-$_lang['setting_superboxfontawesome.fontawesomeUrl_desc'] = 'URL for the external FontAwesome icons sass file.';
+$_lang['setting_superboxfontawesome.excludeClasses_desc'] = 'Comma-separated list of excluded Font Awesome icon CSS classes.';
+$_lang['setting_superboxfontawesome.fontawesomePrefix'] = 'Font Awesome Prefix';
+$_lang['setting_superboxfontawesome.fontawesomePrefix_desc'] = 'Prefix for a Font Awesome icon CSS class.';
+$_lang['setting_superboxfontawesome.fontawesomeUrl'] = 'Font Awesome URL';
+$_lang['setting_superboxfontawesome.fontawesomeUrl_desc'] = 'URL of the external Font Awesome 4.x icons SCSS file. Other versions are not supported.';
